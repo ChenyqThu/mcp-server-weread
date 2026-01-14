@@ -91,6 +91,35 @@
    }
    ```
 
+
+### 与Claude CLI集成
+
+有多种方式可以与Claude Desktop集成：
+
+#### 方式一：通过 npx 使用（最简单，推荐）
+1. 打开Claude Desktop
+2. 执行如下命令,对应的json配置参考下面json
+```bash
+claude mcp add-json weread 'step3的json:把json内容格式化为一行'
+```
+3. 添加工具，使用以下JSON配置：
+```json
+{
+"command": "npx",
+"args": ["-y", "mcp-server-weread"],
+"env": {
+     // 方式1：使用Cookie Cloud（推荐）
+     "CC_URL": "https://cc.chenge.ink",  // Cookie Cloud的URL
+     "CC_ID": "您的ID",                   // Cookie Cloud的ID
+     "CC_PASSWORD": "您的密码"            // Cookie Cloud的密码
+     
+     // 或方式2：直接提供Cookie
+     // "WEREAD_COOKIE": "您的微信读书Cookie"
+}
+}
+   ```
+
+   
 > 提示：直接在Claude配置中提供环境变量的方式更加方便，无需设置.env文件，推荐使用。
 
 ## CookieCloud 配置说明
